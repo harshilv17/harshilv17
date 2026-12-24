@@ -9,7 +9,7 @@
 
 **I build AI-native products end to end:** the problem, the business, the system, then the code.
 
-Outlier generalist. Computer Science and Data Science at Rishihood University, 2024 to 2028. Delhi, India.
+Outlier generalist. CS undergrad at Newton School of Technology, Rishihood University.
 
 [harshil.co](https://harshil.co) · [LinkedIn](https://linkedin.com/in/harshil-valecha) · [X](https://x.com/harshil_v17) · [LeetCode](https://leetcode.com/u/harshilv17/)
 
