@@ -39,11 +39,7 @@ jobs:
           git init -q -b output && git add . && git commit -qm "[chore] redraw contribution graph"
           git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" output
 
-      - name: Update the merged PR count in the README
+      - name: Update the open source list in the README
         run: |
-          query='is:pr is:merged author:harshilv17 -user:harshilv17 -user:anshulforyou -user:AalokeCode -user:shreshthasarraf -user:anuragkumart16'
-          gh api --paginate -X GET search/issues -f q="$query" -f per_page=100 --jq '.items[].repository_url' > "$RUNNER_TEMP/prs"
-          prs=$(wc -l < "$RUNNER_TEMP/prs") repos=$(sort -u "$RUNNER_TEMP/prs" | wc -l)
-          test "$prs" -gt 0
-          sed -E -i "s/\[[0-9]+ merged PRs\]/[$prs merged PRs]/; s/across [0-9]+ repositories, as of [A-Z][a-z]+ [0-9]{4}/across $repos repositories, as of $(date +'%B %Y')/" README.md
-          git diff --quiet || { git commit -qam "[docs] update merged pr count" && git push -q; }
+          python3 update_readme.py
+          git diff --quiet || { git commit -qam "[docs] update open source list" && git push -q; }
