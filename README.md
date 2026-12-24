@@ -3,43 +3,44 @@
   <img src="art/tree.webp" width="100%" alt="A blossom tree at night, drawn in text characters. Light travels from its roots under the water, up the branches and into the blossoms, while petals blow away on the wind">
 </picture>
 
-<p align="center"><sub>Roots are first principles. Branches are the system. Blossoms are the product.</sub></p>
+<p align="center"><sub>First principles at the root. Systems in the branches. Products in bloom.</sub></p>
 
 # Harshil Valecha
 
-**I build AI-native products end to end:** the problem, the business, the system, then the code.
+**I build AI-native products end to end. First principles to production.**
 
 Outlier generalist. CS undergrad at Newton School of Technology, Rishihood University.
 
 [harshil.co](https://harshil.co) · [LinkedIn](https://linkedin.com/in/harshil-valecha) · [X](https://x.com/harshil_v17) · [LeetCode](https://leetcode.com/u/harshilv17/)
 
-## How I think
+## Generalist
 
-**From first principles.** Before the stack, I write down what has to be true. For [Hospital OS](https://github.com/harshilv17/hospital-os) it was this: a patient in a small town won't install a hospital app or remember a password. So the patient side runs through WhatsApp, with links that need no login.
+- **Commerce** · Sole engineer behind [Shades of You](https://shadesofyou.co.in), a live D2C fashion store
+- **Live events** · Curation lead for Delhi NCR's first college drone show, 150 drones
+- **Partnerships** · Led sponsorships for Damru 2025
+- **Public policy** · Co-lead, Festival of Ideas Delhi 2026. Co-founder, Public Policy Club
 
-**In systems.** A doctor signs a prescription. The pharmacy gets it with quantities worked out, the sale updates the stock, and the owner sees the money the same day. I design that chain first and the screens after.
+## AI Products and Agents
 
-**About the business.** A small hospital feels money and frustration most at the OPD and the pharmacy counter, so that's the first thing it would adopt. Beds and discharge come later. What to build first is a business question before it's a technical one.
+- **Agentic research** · Finance AI orchestrates [6 tools](https://github.com/harshilv17/finance-ai/blob/HEAD/backend/app/research/tools.py) in parallel to write equity research
+- **Clinical AI** · Hospital OS drafts prescriptions from speech, with a [hallucination guard](https://github.com/harshilv17/hospital-os/blob/HEAD/apps/api/src/services/scribe.ts) and doctor sign-off
+- **Grounded RAG** · Relay [verifies every citation in code](https://github.com/harshilv17/relay#how-it-works), and declines when the source is silent
 
-**About where AI belongs.** It should remove real work, and it shouldn't be trusted blindly. The model drafts, code checks, a person signs. I count the cost too: in [Relay](https://github.com/harshilv17/relay), one more correct answer out of 22 took about twice the time and 42% more tokens.
+## Zero to One
 
-## Zero to one
+- **[Hospital OS](https://github.com/harshilv17/hospital-os)** · The operating system for 10 to 50 bed hospitals. [Live demo](https://hospital-os.harshil.co)
+- **[Finance AI](https://github.com/harshilv17/finance-ai)** · Nightly market intelligence on 750 NSE stocks. [Live](https://finance.harshil.co)
+- **[Relay](https://github.com/harshilv17/relay)** · Cited answers from AI research papers. [Demo](https://harshilv17.github.io/relay/)
+- **[Cleaner](https://github.com/harshilv17/clean-mac)** · Disk intelligence for macOS, built in Rust
 
-| Project | What it does |
-|:---|:---|
-| **[Hospital&nbsp;OS](https://github.com/harshilv17/hospital-os)**<br>[live demo](https://hospital-os.harshil.co) | OPD, pharmacy, beds and billing for Indian hospitals with 10 to 50 beds. The doctor talks, AI drafts the prescription, and any medicine that isn't in the transcript is flagged before signing. |
-| **[Finance&nbsp;AI](https://github.com/harshilv17/finance-ai)**<br>[live](https://finance.harshil.co) | Scans 750 NSE stocks every night. An agent picks which data it needs, pulls financials, peers and news, and writes the research report. |
-| **[Relay](https://github.com/harshilv17/relay)**<br>[demo](https://harshilv17.github.io/relay/) | Answers questions about three AI papers with citations checked in code, and says so when the papers don't. Evals and load tests are in the repo, including what it got wrong. |
-| **[Cleaner](https://github.com/harshilv17/clean-mac)** | Shows where your Mac's disk went and helps you get it back. Rust and Tauri. |
+## Systems at Scale
 
-## Beyond the code
+- **Performance** · Up to [2.9x faster](https://github.com/apache/iceberg-go/pull/2735) column statistics in Apache Iceberg Go. 24,000+ allocations down to 9
+- **Efficiency** · [Delete-file pruning](https://github.com/apache/iceberg-go/pull/2815) for copy-on-write tables
+- **Concurrency** · [Race](https://github.com/apache/iceberg-go/pull/2732) [conditions](https://github.com/apache/iceberg-go/pull/2789) resolved in Iceberg Go. [Database-level guarantees](https://github.com/harshilv17/hospital-os/blob/HEAD/apps/api/src/db/schema.sql) against double booking in Hospital OS
+- **Resilience** · Queueing, model fallback and backpressure, [load tested to failure](https://github.com/harshilv17/relay#results)
 
-- **Drone show, Neutron 2025.** Curation lead for Delhi NCR's first college drone show, from first idea to 150 drones in the air.
-- **Partnerships, Damru 2025.** Led the team that pitched and closed sponsors for our cultural fest.
-- **Shades of You.** Only developer behind a [live clothing store](https://shadesofyou.co.in): catalog, checkout, SEO and ads.
-- **Policy.** Co-lead at Festival of Ideas Delhi 2026, organizing team at Policy BootCamp, co-founder of Rishihood's Public Policy Club.
-
-## Contributions
+## Open Source
 
 <p>
 <picture>
@@ -48,15 +49,13 @@ Outlier generalist. CS undergrad at Newton School of Technology, Rishihood Unive
 </picture>
 </p>
 
-**Open source:** [37 merged PRs](https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+author%3Aharshilv17+-user%3Aharshilv17+-user%3Aanshulforyou+-user%3AAalokeCode+-user%3Ashreshthasarraf+-user%3Aanuragkumart16) across 14 repositories, as of December 2026, mostly in Go, Java, Rust and TypeScript.
+<!-- prs:start -->
+**37 merged pull requests. 14 repositories.**
 
-- **Apache Iceberg Go:** small deletes [no longer read every delete file in the table](https://github.com/apache/iceberg-go/pull/2815)
-- **BOMHort:** packages with over 1,000 vulnerabilities were [silently losing the rest](https://github.com/seebom-labs/BOMHort/pull/702)
-- **Minder:** the same `.toml` file could [parse differently from run to run](https://github.com/mindersec/minder/pull/7320), because of one leading dot
+[iceberg-go](https://github.com/apache/iceberg-go) [(8)](https://github.com/apache/iceberg-go/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [beam](https://github.com/apache/beam) [(5)](https://github.com/apache/beam/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [BOMHort](https://github.com/seebom-labs/BOMHort) [(4)](https://github.com/seebom-labs/BOMHort/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [camel-k](https://github.com/apache/camel-k) [(3)](https://github.com/apache/camel-k/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [minder](https://github.com/mindersec/minder) [(3)](https://github.com/mindersec/minder/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [minder-rules-and-profiles](https://github.com/mindersec/minder-rules-and-profiles) [(3)](https://github.com/mindersec/minder-rules-and-profiles/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [espflash](https://github.com/esp-rs/espflash) [(2)](https://github.com/esp-rs/espflash/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [flipt](https://github.com/flipt-io/flipt) [(2)](https://github.com/flipt-io/flipt/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [numaflow](https://github.com/numaproj/numaflow) [(2)](https://github.com/numaproj/numaflow/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [omegaup](https://github.com/omegaup/omegaup) [(1)](https://github.com/omegaup/omegaup/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [openfoodfacts-explorer](https://github.com/openfoodfacts/openfoodfacts-explorer) [(1)](https://github.com/openfoodfacts/openfoodfacts-explorer/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [rook](https://github.com/rook/rook) [(1)](https://github.com/rook/rook/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [velero](https://github.com/velero-io/velero) [(1)](https://github.com/velero-io/velero/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17) · [zarf](https://github.com/zarf-dev/zarf) [(1)](https://github.com/zarf-dev/zarf/pulls?q=is%3Apr+is%3Amerged+author%3Aharshilv17)
+<!-- prs:end -->
 
-Also Apache Beam, Camel K, Numaflow, espflash, Flipt, Zarf, Velero, Rook, omegaUp and Open Food Facts.
-
-## Toolbox
+## Stack
 
 <p>
 <picture>
@@ -65,7 +64,7 @@ Also Apache Beam, Camel K, Numaflow, espflash, Flipt, Zarf, Velero, Rook, omegaU
 </picture>
 </p>
 
-- **AI:** agents and tool calling, RAG, MCP servers, evals, structured output
-- **Product and business:** PRDs, go-to-market, partnerships, SEO, Google Ads
+- **AI** · Agents, tool calling, RAG, MCP, evals, structured outputs
+- **Product** · PRDs, go-to-market, partnerships, SEO, Google Ads
 
 <sub>Art drawn in text characters by <a href="art/scene.py">one Python script</a>. Style inspired by <a href="https://leo-code-art.vercel.app/">leo.code.art</a>.</sub>
