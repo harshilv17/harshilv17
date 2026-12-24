@@ -43,12 +43,12 @@ Outlier generalist. Computer Science and Data Science at Rishihood University, 2
 
 <p>
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="art/garden.png">
-  <img src="art/garden.webp" width="100%" alt="My GitHub contributions for the last year, drawn as plants on a shore. Each plant is a week and each blossom is a day, taller and brighter when busier">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/harshilv17/harshilv17/output/garden.png">
+  <img src="https://raw.githubusercontent.com/harshilv17/harshilv17/output/garden.webp" width="100%" alt="My GitHub contributions for the last year, drawn as plants on a shore. Each plant is a week and each blossom is a day, taller and brighter when busier">
 </picture>
 </p>
 
-**Open source:** [37 merged PRs](https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+author%3Aharshilv17+-user%3Aharshilv17+-user%3Aanshulforyou+-user%3AAalokeCode+-user%3Ashreshthasarraf+-user%3Aanuragkumart16) in 13 projects, as of December 2026, mostly in Go, Java, Rust and TypeScript.
+**Open source:** [37 merged PRs](https://github.com/search?type=pullrequests&q=is%3Apr+is%3Amerged+author%3Aharshilv17+-user%3Aharshilv17+-user%3Aanshulforyou+-user%3AAalokeCode+-user%3Ashreshthasarraf+-user%3Aanuragkumart16) across 14 repositories, as of December 2026, mostly in Go, Java, Rust and TypeScript.
 
 - **Apache Iceberg Go:** small deletes [no longer read every delete file in the table](https://github.com/apache/iceberg-go/pull/2815)
 - **BOMHort:** packages with over 1,000 vulnerabilities were [silently losing the rest](https://github.com/seebom-labs/BOMHort/pull/702)

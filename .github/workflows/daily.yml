@@ -1,0 +1,49 @@
+name: Update profile every day
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: daily
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up
+        run: |
+          sudo apt-get install -y fonts-dejavu-core
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Redraw the contribution graph
+        run: pipx run uv run art/scene.py garden
+
+      # The graph is about 3 MB, so it lives on its own branch with no history.
+      - name: Publish the graph to the output branch
+        run: |
+          mkdir "$RUNNER_TEMP/out" && mv art/garden.* "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
+          git init -q -b output && git add . && git commit -qm "[chore] redraw contribution graph"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" output
+
+      - name: Update the merged PR count in the README
+        run: |
+          query='is:pr is:merged author:harshilv17 -user:harshilv17 -user:anshulforyou -user:AalokeCode -user:shreshthasarraf -user:anuragkumart16'
+          gh api --paginate -X GET search/issues -f q="$query" -f per_page=100 --jq '.items[].repository_url' > "$RUNNER_TEMP/prs"
+          prs=$(wc -l < "$RUNNER_TEMP/prs") repos=$(sort -u "$RUNNER_TEMP/prs" | wc -l)
+          test "$prs" -gt 0
+          sed -E -i "s/\[[0-9]+ merged PRs\]/[$prs merged PRs]/; s/across [0-9]+ repositories, as of [A-Z][a-z]+ [0-9]{4}/across $repos repositories, as of $(date +'%B %Y')/" README.md
+          git diff --quiet || { git commit -qam "[docs] update merged pr count" && git push -q; }
