@@ -7,13 +7,14 @@ Roots are first principles, branches are the system, blossoms are the product.
 Light starts at the roots and travels up.
 
 uv run art/scene.py               renders every scene to .webp, plus a .png still
-uv run art/scene.py garden        renders one scene (garden reads live GitHub data through gh)
+uv run art/scene.py garden        renders one scene (garden reads the public GitHub profile)
 uv run art/scene.py still 0.1     renders one still per scene to preview-*.png
 """
-import json
-import subprocess
+import re
 import sys
+import urllib.request
 from concurrent.futures import ProcessPoolExecutor
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -264,10 +265,25 @@ def hero(t):
 
 
 def calendar():
-    """The last year of contributions, one list of 7 counts per week."""
-    query = '{user(login:"harshilv17"){contributionsCollection{contributionCalendar{weeks{contributionDays{weekday date contributionCount}}}}}}'
-    raw = subprocess.run(["gh", "api", "graphql", "-f", f"query={query}"], check=True, capture_output=True, text=True).stdout
-    return [w["contributionDays"] for w in json.loads(raw)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]]
+    """The last year of contributions by week, read from the public profile so the total matches it."""
+    with urllib.request.urlopen("https://github.com/users/harshilv17/contributions", timeout=30) as reply:
+        page = reply.read().decode()
+    dates = {}
+    for cell in re.findall(r"<td[^>]*data-date=[^>]*>", page):
+        dates[re.search(r' id="([^"]+)"', cell)[1]] = re.search(r'data-date="([^"]+)"', cell)[1]
+    counts = {}
+    for cell, n in re.findall(r'<tool-tip[^>]*for="([^"]+)"[^>]*>\s*(No|[\d,]+) contribution', page):
+        counts[dates[cell]] = 0 if n == "No" else int(n.replace(",", ""))
+    total = int(re.search(r"([\d,]+)\s+contributions?\s+in the last year", page)[1].replace(",", ""))
+    if sum(counts.values()) != total:
+        raise SystemExit(f"days add up to {sum(counts.values())}, but GitHub says {total}: the page layout changed")
+    weeks = []
+    for day in sorted(counts):
+        weekday = date.fromisoformat(day).isoweekday() % 7
+        if weekday == 0 or not weeks:
+            weeks.append([])
+        weeks[-1].append({"date": day, "weekday": weekday, "contributionCount": counts[day]})
+    return weeks
 
 
 def garden(t, weeks):
