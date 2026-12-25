@@ -6,7 +6,7 @@
 Roots are first principles, branches are the system, blossoms are the product.
 Light starts at the roots and travels up.
 
-uv run art/scene.py               renders every scene to .webp, plus a .png still
+uv run art/scene.py               renders every scene to .avif, plus a .webp still
 uv run art/scene.py garden        renders one scene (garden reads the public GitHub profile)
 uv run art/scene.py still 0.1     renders one still per scene to preview-*.png
 """
@@ -356,6 +356,7 @@ if __name__ == "__main__":
         for n in names:
             count = SECONDS * FPS[n]
             ims = list(pool.map(frame, [(n, i / count, extra[n]) for i in range(count)], chunksize=4))
-            ims[0].save(OUT / f"{n}.png", optimize=True)
-            ims[0].save(OUT / f"{n}.webp", save_all=True, append_images=ims[1:], duration=1000 // FPS[n], loop=0, quality=36, method=4)
-            print(n, ims[0].size, f"{(OUT / f'{n}.webp').stat().st_size / 1e6:.2f} MB")
+            ims[0].save(OUT / f"{n}.webp", quality=70, method=6)
+            # speed 4 takes longer than the default 6, but the file is smaller and sharper
+            ims[0].save(OUT / f"{n}.avif", save_all=True, append_images=ims[1:], duration=1000 // FPS[n], quality=30, speed=4)
+            print(n, ims[0].size, f"{(OUT / f'{n}.avif').stat().st_size / 1e3:.0f} KB")

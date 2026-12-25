@@ -32,7 +32,7 @@ jobs:
       - name: Redraw the contribution graph
         run: pipx run uv run art/scene.py garden
 
-      # The graph is about 3 MB, so it lives on its own branch with no history.
+      # The graph changes every day, so it lives on its own branch with no history.
       - name: Publish the graph to the output branch
         run: |
           mkdir "$RUNNER_TEMP/out" && mv art/garden.* "$RUNNER_TEMP/out" && cd "$RUNNER_TEMP/out"
