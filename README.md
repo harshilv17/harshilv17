@@ -1,5 +1,6 @@
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="art/tree.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="art/tree.webp">
+  <source type="image/avif" srcset="art/tree.avif">
   <img src="art/tree.webp" width="100%" alt="A blossom tree at night, drawn in text characters. Light travels from its roots under the water, up the branches and into the blossoms, while petals blow away on the wind">
 </picture>
 
@@ -44,7 +45,8 @@ Outlier generalist. CS undergrad at Newton School of Technology, Rishihood Unive
 
 <p>
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/harshilv17/harshilv17/output/garden.png">
+  <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/harshilv17/harshilv17/output/garden.webp">
+  <source type="image/avif" srcset="https://raw.githubusercontent.com/harshilv17/harshilv17/output/garden.avif">
   <img src="https://raw.githubusercontent.com/harshilv17/harshilv17/output/garden.webp" width="100%" alt="My GitHub contributions for the last year, drawn as plants on a shore. Each plant is a week and each blossom is a day, taller and brighter when busier">
 </picture>
 </p>
